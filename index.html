@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Movimentos do programa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--card:light-dark(#ffffff,#171a20);--ink:light-dark(#15171c,#eceff5);--mute:light-dark(#4f5664,#a7afbd);--line:light-dark(#e0e3ea,#2b3039);--band:light-dark(#1f4fd1,#1a3a9e);--fig:light-dark(#1f4fd1,#8fb0ff);--fig2:light-dark(#a9bdf1,#3d5597);--acc:light-dark(#d63a1e,#ff7d5e);--stage:light-dark(#f6f4f0,#12161c);--chip:light-dark(#eef1f7,#232934);--seg:light-dark(#cfd7ea,#34405a);--prop:light-dark(#e3ded5,#2d333c);--propl:light-dark(#b5ab9d,#5a626e);--wood:light-dark(#c9b391,#6b5a42);--floor:light-dark(#ece7df,#1b2028);--mat:light-dark(#d9e3fb,#22304f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Fira Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--band);color:#fff;padding:clamp(24px,4vw,44px) max(5vw,16px) 22px}
+.top .in{max-width:1300px;margin:0 auto}
+.top h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.top p{margin:0 0 18px;max-width:64ch;color:#e3e9ff}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.ctl .lb{font-weight:700}
+.seg2{display:inline-flex;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;overflow:hidden}
+.seg2 button,.gbtn{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:8px 18px;border:0;background:transparent;color:#fff;cursor:pointer}
+.seg2 button[aria-pressed=true]{background:#fff;color:var(--band)}
+.gbtn{border:1.5px solid rgba(255,255,255,.7);border-radius:999px;display:inline-flex;align-items:center;gap:8px}
+.gbtn:focus-visible,.seg2 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:15px;color:#e3e9ff}
+.legend i{display:inline-block;width:24px;height:8px;border-radius:4px;vertical-align:middle;margin-right:7px;box-shadow:0 0 0 2.5px #fff}
+</style>
+<header class="top"><div class="in">
+<h1>Movimentos do programa</h1>
+<p>Os 28 movimentos das suas 12 semanas, na ordem em que aparecem nas sessões. Cada boneco mostra o movimento no ritmo certo, e a barra embaixo dele diz o que fazer e como respirar em cada momento.</p>
+<div class="ctl">
+<span class="lb" id="lbr">Ritmo</span>
+<span class="seg2" role="group" aria-labelledby="lbr"><button id="sp1" aria-pressed="true">Normal</button><button id="sp2" aria-pressed="false">Devagar</button></span>
+<button class="gbtn" id="all" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg><span>Pausar tudo</span></button>
+</div>
+<div class="legend"><span><i style="background:#1f4fd1"></i>Braço e perna do lado de cá</span><span><i style="background:#a9bdf1"></i>Do lado de lá</span><span><i style="background:#d63a1e"></i>Ritmo e respiração</span></div>
+</div></header>
+
+<style>
+nav.secs{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+nav.secs a{flex:none;padding:10px 16px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center}
+nav.secs a:focus-visible{outline:3px solid var(--fig);outline-offset:2px}
+@media(min-width:900px){nav.secs{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:76px}
+</style>
+<nav class="secs" aria-label="Seções" id="secs"></nav>
+
+<style>
+main section{padding:30px max(5vw,16px) 6px;max-width:1332px;margin:0 auto}
+main h2{font-size:clamp(28px,3.4vw,36px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+main section>p{margin:0 0 18px;color:var(--mute);max-width:70ch}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1180px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:80px}
+.card.hl{outline:3px solid var(--acc);outline-offset:2px}
+.card header{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--fig);color:var(--card);font-weight:700;font-size:17px;display:grid;place-items:center}
+.card h3{font-size:20px;line-height:1.2;margin:4px 0 2px}
+.where{margin:0;font-size:15px;color:var(--mute)}
+.chips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.chips button{min-height:44px;padding:6px 8px;white-space:nowrap;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--fig);border-color:var(--fig);color:var(--card)}
+.chips button:focus-visible,.pp:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.stage{position:relative;background:var(--stage);border-radius:12px;aspect-ratio:4/3;overflow:hidden}
+.stage .fig,.stage .fig svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pp{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.vw{position:absolute;left:10px;top:10px;font-size:13px;font-weight:700;color:var(--mute);background:var(--card);padding:3px 9px;border-radius:7px}
+.bar{position:relative;display:flex;gap:3px;height:9px}
+.bar i{display:block;height:100%;border-radius:5px;background:var(--seg)}
+.bar i.rest{background:var(--line)}
+.bar i.on{background:var(--acc)}
+.bar b{position:absolute;top:-4px;width:4px;height:17px;border-radius:2px;background:var(--ink);transform:translateX(-2px)}
+.now{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;min-height:2.9em}
+.now strong{font-size:18px;line-height:1.3}
+.now span{color:var(--acc);font-weight:700;font-size:15px}
+.cues{margin:0;padding-left:22px}
+.cues li{margin:0 0 5px}
+.adj{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px;border-top:1px solid var(--line);padding-top:10px}
+.adj dt{font-weight:700}
+.adj dd{margin:0;color:var(--mute)}
+.note{margin:0 0 8px;font-size:15px;color:var(--mute)}
+.ex:empty,.chipw:empty{display:none}
+@supports (grid-template-rows:subgrid){@media(min-width:760px){.card{display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:12px;align-content:start}.ex:empty,.chipw:empty{display:block}}}
+.cN{stroke:var(--fig)}.cF{stroke:var(--fig2)}.cT{stroke:var(--fig)}.hd{fill:var(--fig)}.eye{fill:var(--stage)}.tF{fill:var(--fig);stroke:var(--fig);stroke-width:6}
+.flr{fill:var(--floor)}.fll{stroke:var(--propl);stroke-width:1.2}.mat{fill:var(--mat)}.mat2{fill:var(--mat);stroke:var(--fig2);stroke-width:.8}.pnl{fill:var(--prop);opacity:.55}
+.wal{fill:var(--prop)}.wll{stroke:var(--propl);stroke-width:1.2}.box{fill:var(--prop);stroke:var(--propl);stroke-width:1}.bxl{stroke:var(--propl)}
+.slab{fill:var(--propl)}.plinth{fill:var(--propl);opacity:.5}.wood{fill:var(--wood)}.cush{fill:#f2b98f}.barc{fill:var(--propl)}.strap{stroke:var(--propl)}
+.rg{fill:none;stroke:var(--mute);stroke-width:2}.rg2{fill:none;stroke:var(--propl);stroke-width:2}.stk{fill:#8a5a2b}.stkL{stroke:#9a6633}
+.trail{fill:none;stroke:var(--acc);stroke-width:1.4;stroke-dasharray:3 3}.ref{stroke:var(--acc);stroke-dasharray:4 3}
+</style>
+<main id="main"></main>
+
+<style>
+.foot{max-width:1332px;margin:26px auto 0;padding:0 max(5vw,16px) 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.foot div{border-radius:16px;padding:18px 20px;background:var(--chip)}
+.foot h2{font-size:20px;margin:0 0 6px;letter-spacing:0}
+.foot p{margin:0 0 8px}
+.foot .warn{background:light-dark(#fdece8,#3a1d17)}
+.src{grid-column:1/-1;font-size:15px;color:var(--mute);background:none!important;padding:0!important}
+</style>
+<div class="foot">
+<div><h2>Respiração de relaxamento</h2><p>No último alongamento da volta à calma: no seu limite, espere uns 10 segundos, puxe o ar fundo, segure 2 segundos e solte relaxando o corpo inteiro. Repita de 3 a 5 vezes.</p></div>
+<div class="warn"><h2>Pare na hora se sentir</h2><p>Dor, pressão ou aperto no peito, falta de ar fora do normal, tontura, coração disparado ou dor forte numa articulação. Dor no peito que não passa em poucos minutos é emergência: ligue 112.</p><p>Antes da primeira sessão, consulte seu médico.</p></div>
+<p class="src">Movimentos, quantidades e dicas do seu programa de 12 semanas, montado a partir do livro Complete Calisthenics, de Ashley Kalym. Os desenhos são originais e simplificados: mostram a forma, não o seu ritmo exato de cada dia.</p>
+</div>
+
+<script>/* rig.js: boneco 2D e os 28 movimentos do programa de 12 semanas.
+   Coordenadas em centímetros, chão em y = 0, y para cima. Ossos de tamanho fixo;
+   joelhos e cotovelos saem por cinemática inversa, então nada estica. */
+(function (G) {
+  'use strict';
+  const R = Math.PI / 180;
+  const L = { thigh: 42, shin: 43, spine: 52, neck: 8, head: 11, upper: 30, fore: 26, hand: 8, toe: 19, heel: 5, ank: 7 };
+  const dir = a => [Math.cos(a * R), Math.sin(a * R)];
+  const add = (p, q) => [p[0] + q[0], p[1] + q[1]];
+  const sub = (p, q) => [p[0] - q[0], p[1] - q[1]];
+  const mul = (p, k) => [p[0] * k, p[1] * k];
+  const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+  const angOf = v => Math.atan2(v[1], v[0]) / R;
+  const rot = (v, a) => { const c = Math.cos(a * R), s = Math.sin(a * R); return [v[0] * c - v[1] * s, v[0] * s + v[1] * c]; };
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const ease = u => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, u)));
+  const clone = o => JSON.parse(JSON.stringify(o));
+
+  function ik(r, t, a, b, s) {
+    const v = sub(t, r), th = angOf(v);
+    const d = Math.max(Math.abs(a - b) + 0.01, Math.min(a + b - 0.01, Math.hypot(v[0], v[1])));
+    const c = (a * a + d * d - b * b) / (2 * a * d);
+    const al = Math.acos(Math.max(-1, Math.min(1, c))) / R;
+    return [add(r, mul(dir(th + s * al), a)), add(r, mul(dir(th), d))];
+  }
+  function circleX(c1, r1, c2, r2, pick) {
+    const d = dist(c1, c2), a = (r1 * r1 - r2 * r2 + d * d) / (2 * d);
+    const h = Math.sqrt(Math.max(0, r1 * r1 - a * a));
+    const m = add(c1, mul(sub(c2, c1), a / d));
+    const off = mul([-(c2[1] - c1[1]) / d, (c2[0] - c1[0]) / d], h);
+    const p = add(m, off), q = sub(m, off);
+    return pick === 'maxX' ? (p[0] > q[0] ? p : q) : (p[1] > q[1] ? p : q);
+  }
+  function bisect(f, lo, hi) {
+    let flo = f(lo);
+    for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2, fm = f(mid); if ((fm < 0) === (flo < 0)) { lo = mid; flo = fm; } else hi = mid; }
+    return (lo + hi) / 2;
+  }
+  // first root walking from a toward b
+  function walkRoot(f, a, b, step) {
+    const s = Math.sign(b - a) * Math.abs(step);
+    let x = a, fx = f(x);
+    for (let i = 0; i < 400; i++) { const nx = x + s; const fn = f(nx); if ((fn < 0) !== (fx < 0)) return bisect(f, x, nx); x = nx; fx = fn; if ((s > 0 && x > b) || (s < 0 && x < b)) break; }
+    return b;
+  }
+  // pé: tornozelo A, direção calcanhar→ponta phi; h = altura do tornozelo sobre a sola
+  const footPts = (A, phi, h, k) => [add(A, rot([-L.heel * k, -h], phi)), add(A, rot([L.toe, -h], phi))];
+  const ankleFromToe = (T, phi) => sub(T, rot([L.toe, -L.ank], phi));
+  const ankleFromHeel = (H, phi) => sub(H, rot([-L.heel, -L.ank], phi));
+
+  function solve(p) {
+    const t = p.t == null ? 90 : p.t, off = p.off || [1, -4];
+    const up = dir(t), fr = dir(t - 90);
+    const ov = add(mul(fr, off[0]), mul(up, off[1]));
+    let hip, nb, sh;
+    if (p.sh) { sh = p.sh; nb = sub(sh, ov); hip = sub(nb, mul(up, L.spine)); }
+    else { hip = p.hip; nb = add(hip, mul(up, L.spine)); sh = add(nb, ov); }
+    const hd = t + (p.hd || 0);
+    const head = add(nb, mul(dir(hd), L.neck + L.head));
+    const leg = s => {
+      if (!s) return null;
+      const lt = s.lt || L.thigh, ls = s.ls || L.shin;
+      let kn, an;
+      if (s.pts) { kn = s.pts[0]; an = s.pts[1]; }
+      else if (s.k) { kn = add(hip, mul(dir(s.k[0]), lt)); an = add(kn, mul(dir(s.k[1]), ls)); }
+      else { [kn, an] = ik(hip, s.a, lt, ls, 1); }
+      const sd = angOf(sub(an, kn));
+      let phi, h, k;
+      if (s.fa != null) { phi = s.fa; h = L.ank; k = 1; }
+      else { const fr2 = s.fr == null ? 90 : s.fr; phi = sd + fr2; h = L.ank * Math.sin(fr2 * R); k = Math.sin(fr2 * R); }
+      const [he, to] = footPts(an, phi, h, k);
+      return { hip, kn, an, he, to, short: s.short };
+    };
+    const arm = s => {
+      if (!s) return null;
+      const lu = s.lu || L.upper, lf = s.lf || L.fore;
+      let el, wr;
+      if (s.pts) { el = s.pts[0]; wr = s.pts[1]; }
+      else if (s.k) { el = add(sh, mul(dir(s.k[0]), lu)); wr = add(el, mul(dir(s.k[1]), lf)); }
+      else { [el, wr] = ik(sh, s.w, lu, lf, -1); }
+      const fd = angOf(sub(wr, el));
+      const phi = s.ha != null ? s.ha : fd + (s.hr || 0);
+      return { sh, el, wr, tip: add(wr, mul(dir(phi), s.lh || L.hand)) };
+    };
+    return { hip, nb, sh, head, hd, t, bulge: p.bulge || 0, ln: leg(p.ln), lf: leg(p.lf), an: arm(p.an), af: arm(p.af) };
+  }
+
+  function mix(a, b, k) {
+    if (typeof a === 'number' && typeof b === 'number') return a + (b - a) * k;
+    if (Array.isArray(a) && Array.isArray(b)) return a.map((v, i) => mix(v, b[i], k));
+    if (a && b && typeof a === 'object' && typeof b === 'object') {
+      const o = {};
+      for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) o[key] = (key in a && key in b) ? mix(a[key], b[key], k) : (key in a ? a[key] : b[key]);
+      return o;
+    }
+    return k < 0.5 ? a : b;
+  }
+  const loopLen = ex => ex.len || ex.keys[ex.keys.length - 1].at;
+  function frameAt(ex, t) {
+    const T = loopLen(ex); t = ((t % T) + T) % T;
+    if (ex.frame) return ex.frame(t);
+    const K = ex.keys;
+    let i = 0; while (i < K.length - 2 && t >= K[i + 1].at) i++;
+    const a = K[i], b = K[i + 1], u = b.at > a.at ? (t - a.at) / (b.at - a.at) : 0;
+    return solve(mix(a.p, b.p, ease(u)));
+  }
+  // progresso suave entre pose A (0) e pose B (1) numa linha do tempo [ida, segura, volta]
+  function cycle(t, seg) { // seg: [t0, t1, t2, t3, T]: parado 0..t0, vai t0..t1, segura t1..t2, volta t2..t3, parado t3..T
+    if (t <= seg[0]) return 0; if (t < seg[1]) return ease((t - seg[0]) / (seg[1] - seg[0]));
+    if (t <= seg[2]) return 1; if (t < seg[3]) return 1 - ease((t - seg[2]) / (seg[3] - seg[2]));
+    return 0;
+  }
+
+  /* ---------- poses de base ---------- */
+  const STAND = { hip: [0, 91], t: 90, hd: 0, ln: { a: [2, 7], fa: 0 }, lf: { a: [-3, 7], fa: 0 }, an: { w: [4, 86] }, af: { w: [-1, 86] } };
+  const S = o => Object.assign(clone(STAND), o);
+  const K = (at, p) => ({ at, p });
+  const QUAD = o => Object.assign({ hip: [40, 47], t: 14, hd: -10, ln: { a: [-3, 5], fr: 0 }, lf: { a: [-6, 5], fr: 0 }, an: { w: [87, 4], ha: 0 }, af: { w: [84, 4], ha: 0 } }, o || {});
+  const cam = (cx, y0, h) => [cx - h * 2 / 3, y0, cx + h * 2 / 3, y0 + h];
+  const holdKeys = (A, B, tIn, tHold, tOut) => [K(0, A), K(0.4, A), K(0.4 + tIn, B), K(0.4 + tIn + tHold, B), K(0.4 + tIn + tHold + tOut, A), K(0.8 + tIn + tHold + tOut, A)];
+  const holdPhases = (tIn, tHold, tOut, a, b, c, brA, brB, brC) => [
+    { a: 0.4, b: 0.4 + tIn, txt: a, br: brA || 'Solte o ar' },
+    { a: 0.4 + tIn, b: 0.4 + tIn + tHold, txt: b, br: brB || 'Respire curto, sem prender o ar' },
+    { a: 0.4 + tIn + tHold, b: 0.4 + tIn + tHold + tOut, txt: c, br: brC || 'Puxe o ar' }];
+  const repPhases = (down, hold, up, brD, brU, t0, tD, tH, tU) => {
+    const o = [{ a: t0, b: t0 + tD, txt: down, br: brD }];
+    if (tH) o.push({ a: t0 + tD, b: t0 + tD + tH, txt: hold, br: 'Respire' });
+    o.push({ a: t0 + tD + (tH || 0), b: t0 + tD + (tH || 0) + tU, txt: up, br: brU });
+    return o;
+  };
+
+  /* ---------- construtores ---------- */
+  function pushup(mode) {
+    const wall = mode === 'parede';
+    const fa = wall ? 0 : -25;
+    const A0 = wall ? [0, 7] : ankleFromToe([19, 0], fa);
+    const bodyAt = b => ({ hip: add(A0, mul(dir(b), 84.5)), t: b, hd: 0, ln: { a: A0, fa }, lf: { a: add(A0, [-3, 0]), fa } });
+    const shAt = b => solve(bodyAt(b)).sh;
+    let bT = 72;
+    if (!wall) { const target = mode === 'bancada' ? 92.5 : 52.5; bT = bisect(b => shAt(b)[1] + 55.5 * Math.sin((b - 90) * R) - target, 15, 85); }
+    const W = add(shAt(bT), mul(dir(bT - 90), 55.5));
+    const bB = walkRoot(b => dist(shAt(b), W) - 39, bT, bT - 45, 0.25);
+    const ha = wall ? 90 : 0;
+    const pose = b => Object.assign(bodyAt(b), { an: { w: W, ha }, af: { w: add(W, [-1.5, -1]), ha } });
+    const props = [{ type: 'floor' }];
+    if (wall) props.push({ type: 'wall', x: W[0] + 3.2 });
+    else if (mode === 'bancada') props.push({ type: 'counter', a: W[0] - 9, b: W[0] + 70, h: W[1] - 3.2 });
+    else props.push({ type: 'box', a: W[0] - 9, b: W[0] + 55, h: W[1] - 3.2 });
+    const top = pose(bT), bot = pose(bB);
+    const view = wall ? cam(45, -10, 205) : mode === 'bancada' ? cam(80, -10, 188) : cam(72, -10, 152);
+    return {
+      view, props,
+      keys: [K(0, top), K(0.4, top), K(2.4, bot), K(3.4, bot), K(5.4, top), K(5.8, top)],
+      phases: repPhases('Desce · 2 s', 'Segura · 1 s', 'Empurra · 2 s', 'Puxe o ar', 'Solte o ar', 0.4, 2, 1, 2),
+      stills: [[0.2, 'Início'], [1.4, 'Descendo'], [2.9, 'Embaixo']]
+    };
+  }
+
+  function row(mode) {
+    const up = mode === 'quase em pé';
+    const b0 = up ? 106 : 135;
+    const heel = [0, 1];
+    const ank = b => up ? [0, 7] : ankleFromHeel(heel, b - 90);
+    const fa = b => up ? 0 : b - 90;
+    const body = b => ({ hip: add(ank(b), mul(dir(b), 84.5)), t: b, hd: 0, ln: { a: ank(b), fa: fa(b) }, lf: { a: add(ank(b), [-3, 0]), fa: fa(b) } });
+    const s0 = solve(body(b0));
+    const W0 = add(s0.sh, mul(dir(up ? -8 : 18), 55.2));
+    const anchor = [W0[0], up ? 216 : 206];
+    const Ls = dist(W0, anchor);
+    const chest = b => { const s = solve(body(b)); return add(add(s.sh, mul(dir(b - 90), 13)), mul(dir(b), -8)); };
+    const b1 = walkRoot(b => dist(chest(b), anchor) - Ls, b0, b0 - 40, 0.25);
+    const W1 = chest(b1);
+    const p0 = angOf(sub(W0, anchor)), p1 = angOf(sub(W1, anchor));
+    const pose = (b, ph) => { const W = add(anchor, mul(dir(ph), Ls)); return Object.assign(body(b), { an: { w: W, hr: 0 }, af: { w: add(W, [-1.5, 0.5]), hr: 0 } }); };
+    const seg = [0.4, 2.4, 3.4, 5.4, 5.8];
+    return {
+      len: 5.8,
+      frame: t => { const k = cycle(t, seg); return solve(pose(lerp(b0, b1, k), lerp(p0, p1, k))); },
+      view: up ? cam(-5, -10, 228) : cam(-45, -10, 222),
+      props: [{ type: 'floor' }, { type: 'bar', at: add(anchor, [0, 3.5]) }, { type: 'rings', anchor }],
+      phases: repPhases('Puxa o peito até as mãos · 2 s', 'Escápulas juntas · 1 s', 'Desce devagar · 2 s', 'Solte o ar', 'Puxe o ar', 0.4, 2, 1, 2),
+      stills: [[0.2, 'Início'], [1.4, 'Puxando'], [2.9, 'Peito nas mãos']]
+    };
+  }
+
+  function plank(mode) {
+    const h = mode === 'bancada' ? 90 : mode === 'degrau' ? 50 : 0;
+    const E = [100, h + 4.5], Sx = [100, h + 34.5], W = [126, h + 4.5];
+    const straight = b => sub(solve({ sh: Sx, t: b }).hip, mul(dir(b), 84.5));
+    const footY = b => L.ank * Math.cos((b - 90) * R) - L.toe * Math.sin((b - 90) * R);
+    const b = bisect(x => straight(x)[1] - footY(x), 2, 85);
+    const A = straight(b);
+    const pose = (t, d) => ({ sh: Sx, t, hd: 0, ln: { a: A, fa: b - 90 }, lf: { a: add(A, [-3, 0]), fa: b - 90 }, an: { pts: [E, W], ha: 0 }, af: { pts: [add(E, [-2, 0]), add(W, [-2, 0])], ha: 0 }, off: [1, -4 + d] });
+    const props = [{ type: 'floor' }, { type: 'ref', a: 'sh', b: 'ln.an', show: [2.0, 8.0] }];
+    if (mode === 'bancada') props.unshift({ type: 'counter', a: 88, b: 175, h });
+    if (mode === 'degrau') props.unshift({ type: 'box', a: 88, b: 160, h });
+    if (mode === 'chão') props.unshift({ type: 'mat', a: A[0] - 30, b: 150 });
+    const rest = pose(b + 11, 0), hold = pose(b, 0);
+    const x0 = A[0] - 25, x1 = 140 + (h ? 12 : 0);
+    const hh = Math.max((x1 - x0) * 0.75, h + 75);
+    return {
+      view: cam((x0 + x1) / 2, -10, hh), props,
+      keys: holdKeys(rest, hold, 1.6, 6, 1.6),
+      phases: holdPhases(1.6, 6, 1.6, 'Estica o corpo, barriga firme', 'Segura: ombros, quadril e tornozelos em linha', 'Descansa', 'Solte o ar', null, 'Respire normalmente'),
+      stills: [[0.2, 'Preparação'], [5, 'Segure em linha']]
+    };
+  }
+
+  /* ---------- os 28 movimentos ---------- */
+  const EX = [];
+  const add2 = o => { EX.push(o); return o; };
+
+  // 1 Marcha no lugar
+  add2({
+    id: 'marcha', n: 1, sec: 'aq', name: 'Marcha no lugar', where: 'Aquecimento · 5 minutos, em todas as sessões',
+    cues: ['Ritmo de conversa fácil.', 'Os braços acompanham, como numa caminhada.', 'Também vale andar pela casa.'],
+    easier: 'Levante menos os joelhos.',
+    view: cam(15, -10, 212), props: [{ type: 'floor' }],
+    keys: [K(0, S()), K(0.6, S({ ln: { a: [33, 28], fa: -15 }, an: { w: [-26, 95] }, af: { w: [30, 96] } })), K(1.2, S()),
+      K(1.8, S({ lf: { a: [30, 28], fa: -15 }, af: { w: [-28, 95] }, an: { w: [32, 96] } })), K(2.4, S())],
+    phases: [{ a: 0, b: 1.2, txt: 'Um joelho sobe', br: 'Respire normalmente' }, { a: 1.2, b: 2.4, txt: 'Agora o outro', br: 'Respire normalmente' }],
+    stills: [[0.6, 'Um joelho'], [1.8, 'O outro']]
+  });
+
+  // 2 Flexão escapular na parede
+  {
+    const W2 = [82.5, 136];
+    const base = { sh: [27, 136], t: 78, off: [1, -4], hd: 0, bulge: 0, ln: { a: [2, 7], fa: 0 }, lf: { a: [-2, 7], fa: 0 }, an: { w: W2, ha: 90 }, af: { w: [81.5, 135], ha: 90 } };
+    const ret = Object.assign(clone(base), { off: [-5, -4], bulge: -1 });
+    const pro = Object.assign(clone(base), { off: [6, -4], bulge: 5 });
+    add2({
+      id: 'escapular-parede', n: 2, sec: 'aq', name: 'Flexão escapular na parede', where: 'Aquecimento · 1 × 8',
+      cues: ['Braços esticados o tempo todo: só as escápulas se movem.', 'Aproxime as escápulas deixando o peito ir um pouco à frente.', 'Depois afaste-as, arredondando de leve as costas.'],
+      view: cam(40, -10, 205), props: [{ type: 'floor' }, { type: 'wall', x: 85.6 }],
+      keys: [K(0, base), K(1.2, ret), K(1.7, ret), K(3.3, pro), K(3.8, pro), K(4.6, base)],
+      phases: [{ a: 0, b: 1.7, txt: 'Peito à frente, escápulas juntas', br: 'Respire normalmente' }, { a: 1.7, b: 3.8, txt: 'Costas para trás, escápulas afastadas', br: 'Respire normalmente' }, { a: 3.8, b: 4.6, txt: 'Volta ao meio', br: 'Respire normalmente' }],
+      stills: [[1.5, 'Escápulas juntas'], [3.6, 'Escápulas afastadas']]
+    });
+  }
+
+  // 3 Deslocamento de ombros com bastão
+  {
+    const D = a => S({ an: { k: [a, a], hr: 0 }, af: { k: [a + 1.5, a + 1.5], hr: 0 } });
+    add2({
+      id: 'deslocamento-ombros', n: 3, sec: 'aq', name: 'Deslocamento de ombros com bastão', where: 'Aquecimento · 1 × 8 na fase 1; 2 × 8 a partir da fase 2',
+      cues: ['Cabo de vassoura, pegada bem aberta.', 'Braços esticados: da frente das coxas por cima da cabeça, até onde for confortável.', 'Se travar, afaste mais as mãos.'],
+      view: cam(10, -10, 228), props: [{ type: 'floor' }, { type: 'trail', of: 'an.tip' }, { type: 'stick', front: true }],
+      keys: [K(0, D(-74)), K(3, D(118)), K(3.4, D(118)), K(6.4, D(-74)), K(6.8, D(-74))],
+      phases: [{ a: 0, b: 3.4, txt: 'Sobe pela frente, braços esticados', br: 'Puxe o ar' }, { a: 3.4, b: 6.8, txt: 'Volta pelo mesmo caminho', br: 'Solte o ar' }],
+      stills: [[0.1, 'Bastão na frente'], [1.9, 'Por cima da cabeça'], [3.2, 'Até onde for confortável']]
+    });
+  }
+
+  // 4 Inclinação lateral com bastão (vista de frente)
+  {
+    const fig = tilt => {
+      const P = [0, 91], up = dir(90 - tilt), rg = dir(-tilt);
+      const nb = add(P, mul(up, 52));
+      const shL = add(nb, mul(rg, -17)), shR = add(nb, mul(rg, 17));
+      const hL = add(add(nb, mul(up, 53)), mul(rg, -31)), hR = add(add(nb, mul(up, 53)), mul(rg, 31));
+      const [elL, wrL] = ik(shL, hL, 30, 26, 1), [elR, wrR] = ik(shR, hR, 30, 26, -1);
+      return {
+        front: true, nb, head: add(nb, mul(up, 19)), shL, shR, elL, elR, wrL, wrR,
+        hipL: [-10, 91], hipR: [10, 91], knL: [-17, 49], knR: [17, 49], anL: [-24, 8], anR: [24, 8],
+        tL: [-36, 2], tR: [36, 2], stA: add(wrL, mul(rg, -16)), stB: add(wrR, mul(rg, 16)), wL: add(P, mul(rg, -14)), wR: add(P, mul(rg, 14)),
+        pel: P, up, rg
+      };
+    };
+    const seg = [0.3, 2.3, 2.9, 4.9];
+    add2({
+      id: 'inclinacao-lateral', n: 4, sec: 'aq', name: 'Inclinação lateral com bastão', where: 'Aquecimento · 5 para cada lado', view2: 'Vista de frente',
+      cues: ['Pés afastados, bastão acima da cabeça, braços esticados.', 'Incline só pela cintura, sem girar o tronco.', 'Volte ao centro antes de ir para o outro lado.'],
+      len: 9.8, view: cam(0, -10, 232), props: [{ type: 'floor' }],
+      frame: t => { const s = t < 4.9 ? cycle(t, seg) : -cycle(t - 4.9, seg); return fig(24 * s); },
+      phases: [{ a: 0.3, b: 2.9, txt: 'Inclina para um lado, só pela cintura', br: 'Solte o ar' }, { a: 2.9, b: 4.9, txt: 'Volta ao centro', br: 'Puxe o ar' }, { a: 5.2, b: 7.8, txt: 'Agora para o outro lado', br: 'Solte o ar' }, { a: 7.8, b: 9.8, txt: 'Volta ao centro', br: 'Puxe o ar' }],
+      stills: [[0.1, 'Centro'], [2.6, 'Um lado'], [7.5, 'O outro lado']]
+    });
+  }
+
+  // 5 Círculos de joelho
+  {
+    const C = [48, 21], r = 12;
+    const base = QUAD();
+    const kneeAt = th => add(C, [r * Math.cos(th * R), r * Math.sin(th * R)]);
+    const pose = th => { const kn = kneeAt(th); const an = add(kn, [-35, 3 + 4 * Math.sin(th * R)]); return Object.assign(clone(base), { ln: { pts: [kn, an], fr: 10 } }); };
+    add2({
+      id: 'circulos-joelho', n: 5, sec: 'aq', name: 'Círculos de joelho', where: 'Aquecimento · 5 para a frente e 5 para trás, cada perna',
+      cues: ['Em quatro apoios: mãos sob os ombros, joelhos sob o quadril.', 'Levante um joelho para o lado e desenhe um círculo grande e lento.', 'Costas paradas: só a perna se move.'],
+      note: 'A linha tracejada mostra o caminho do joelho.',
+      len: 8, view: cam(48, -8, 135), props: [{ type: 'floor' }, { type: 'mat', a: -30, b: 120 }, { type: 'trail', of: 'ln.kn' }],
+      frame: t => solve(pose(t < 4 ? -90 + 360 * (t / 4) : 270 - 360 * ((t - 4) / 4))),
+      phases: [{ a: 0, b: 4, txt: 'Círculo para a frente', br: 'Respire normalmente' }, { a: 4, b: 8, txt: 'Círculo para trás', br: 'Respire normalmente' }],
+      stills: [[0, 'Embaixo'], [1, 'À frente'], [2, 'Em cima, para o lado']]
+    });
+  }
+
+  // 6 Agachamento profundo com apoio
+  {
+    const ring = [46, 104];
+    const up = S({ an: { w: ring, hr: 0 }, af: { w: add(ring, [-1.5, 0.5]), hr: 0 } });
+    const dn = { hip: [-24, 38], t: 52, hd: 28, ln: { a: [2, 7], fa: 0 }, lf: { a: [-3, 7], fa: 0 }, an: { w: ring, hr: 0 }, af: { w: add(ring, [-1.5, 0.5]), hr: 0 } };
+    add2({
+      id: 'agachamento-profundo', n: 6, sec: 'aq', name: 'Agachamento profundo com apoio', where: 'Aquecimento · 2 × 20 s na fase 1; 2 × 30 s a partir da fase 2',
+      cues: ['Segure as argolas ou o batente da porta.', 'Pés na largura dos ombros, calcanhares no chão.', 'Desça só até onde for confortável e fique ali respirando.'],
+      view: cam(12, -10, 215), props: [{ type: 'floor' }, { type: 'rings', anchor: [46, 260] }],
+      keys: holdKeys(up, dn, 3, 5, 3),
+      phases: holdPhases(3, 5, 3, 'Desce devagar, calcanhares no chão', 'Fica 20 a 30 s, respirando fundo', 'Sobe devagar', 'Respire normalmente', 'Respire fundo e devagar', 'Respire normalmente'),
+      stills: [[0.2, 'De pé'], [1.9, 'Descendo'], [5, 'Fique respirando']]
+    });
+  }
+
+  // 7 Alongamento do flexor do quadril
+  {
+    const HF = (x, y) => ({ hip: [x, y], t: 90, hd: 0, ln: { a: [-42, 6], fr: 0 }, lf: { a: [42, 7], fa: 0 }, an: { w: [x + 6, y + 8] }, af: { w: [x + 4, y + 9] } });
+    add2({
+      id: 'flexor-quadril', n: 7, sec: 'aq', name: 'Alongamento do flexor do quadril', where: 'Aquecimento da Sessão B, fase 2 · 10 s de cada lado',
+      cues: ['Almofada sob o joelho de trás.', 'Joelhos a 90 graus, tronco ereto.', 'Leve o quadril à frente até sentir a frente da coxa de trás.'],
+      note: 'Depois, troque de lado.',
+      view: cam(0, -8, 152), props: [{ type: 'floor' }, { type: 'cushion', x: 0, w: 24 }],
+      keys: holdKeys(HF(0, 52), HF(12, 50), 2, 4, 2),
+      phases: holdPhases(2, 4, 2, 'Leva o quadril à frente, tronco ereto', 'Sente a frente da coxa de trás · 10 s', 'Volta', 'Solte o ar', 'Respire devagar', 'Puxe o ar'),
+      stills: [[0.2, 'Posição'], [4, 'Quadril à frente']]
+    });
+  }
+
+  // 8 Barra escapular com os pés apoiados
+  {
+    const SP = py => ({ sh: [0, 139], t: 90, off: [1, py], hd: 0, ln: { a: [9, 7], fa: 0 }, lf: { a: [5, 7], fa: 0 }, an: { w: [0, 195], ha: 90 }, af: { w: [-1, 195], ha: 90 } });
+    add2({
+      id: 'barra-escapular', n: 8, sec: 'aq', name: 'Barra escapular com os pés apoiados', where: 'Aquecimento, fase 3 · 1 × 8',
+      cues: ['Pegada por cima, braços esticados, pés no chão tirando parte do peso.', 'Deixe os ombros subirem perto das orelhas.', 'Puxe as escápulas para baixo sem dobrar os cotovelos; segure 1 s.'],
+      view: cam(5, -10, 228), props: [{ type: 'floor' }, { type: 'bar', at: [0, 202], header: true }],
+      keys: [K(0, SP(3)), K(1.2, SP(-3)), K(2.2, SP(-3)), K(3.4, SP(3)), K(3.8, SP(3))],
+      phases: [{ a: 0, b: 1.2, txt: 'Puxa as escápulas para baixo', br: 'Solte o ar' }, { a: 1.2, b: 2.2, txt: 'Segura 1 s, braços esticados', br: 'Respire' }, { a: 2.2, b: 3.4, txt: 'Solta devagar, ombros sobem', br: 'Puxe o ar' }],
+      stills: [[0, 'Ombros soltos'], [1.7, 'Escápulas para baixo']]
+    });
+  }
+
+  // 9 Suspensão na barra com os pés apoiados
+  {
+    const st = { sh: [1, 139], t: 90, off: [1, -4], hd: 0, ln: { a: [6, 7], fa: 0 }, lf: { a: [2, 7], fa: 0 }, an: { w: [0, 190], ha: 90 }, af: { w: [-1, 190], ha: 90 } };
+    const hg = Object.assign(clone(st), { sh: [0, 134.2], off: [1, -2] });
+    add2({
+      id: 'suspensao-barra', n: 9, sec: 'aq', name: 'Suspensão na barra com os pés apoiados', where: 'Aquecimento da Sessão A, fase 3 · 2 × 10 a 15 s',
+      cues: ['Braços esticados e ombros encaixados para baixo.', 'Dobre os joelhos e deixe nas mãos só o peso que for confortável.', 'Antes de cada sessão, teste a barra pondo o peso aos poucos.'],
+      view: cam(5, -10, 222), props: [{ type: 'floor' }, { type: 'bar', at: [0, 197], header: true }],
+      keys: holdKeys(st, hg, 2, 6, 2),
+      phases: holdPhases(2, 6, 2, 'Dobra os joelhos, peso nas mãos', 'Segura 10 a 15 s, ombros encaixados', 'Volta a ficar de pé', 'Solte o ar', 'Respire normalmente', 'Puxe o ar'),
+      stills: [[0.2, 'Mãos na barra'], [5, 'Pendurado, pés apoiados']]
+    });
+  }
+
+  // 10 Agachamento até a cadeira
+  {
+    const top = { hip: [0, 91], t: 90, hd: 0, ln: { a: [2, 7], fa: 0 }, lf: { a: [-2, 7], fa: 0 }, an: { k: [-8, -4] }, af: { k: [-7, -3] } };
+    const bot = { hip: [-20, 55], t: 52, hd: 22, ln: { a: [2, 7], fa: 0 }, lf: { a: [-2, 7], fa: 0 }, an: { k: [3, 4] }, af: { k: [4, 5] } };
+    add2({
+      id: 'agachamento-cadeira', n: 10, sec: 'pr', name: 'Agachamento até a cadeira', where: 'Sessão Base e Sessão A',
+      cues: ['Cadeira firme encostada na parede, atrás de você.', 'Quadril para trás e para baixo ao mesmo tempo, até tocar de leve a cadeira, sem sentar.', 'Joelhos na direção das pontas dos pés, calcanhares no chão.'],
+      easier: 'Assento mais alto ou segure as argolas.', harder: 'Cadeira mais baixa; depois tocar e subir; por fim, sem cadeira.',
+      view: cam(10, -10, 212), props: [{ type: 'floor' }, { type: 'chair', x: -19, d: 42, h: 46 }],
+      keys: [K(0, top), K(0.4, top), K(2.4, bot), K(3.4, bot), K(5.4, top), K(5.8, top)],
+      phases: repPhases('Desce · 2 s', 'Toca de leve, sem sentar · 1 s', 'Sobe · 2 s', 'Puxe o ar', 'Solte o ar', 0.4, 2, 1, 2),
+      stills: [[0.2, 'De pé'], [1.4, 'Descendo'], [2.9, 'Toca a cadeira']]
+    });
+  }
+
+  // 11 Flexão inclinada (três apoios)
+  {
+    const v = { parede: pushup('parede'), bancada: pushup('bancada'), degrau: pushup('degrau') };
+    add2(Object.assign({
+      id: 'flexao-inclinada', n: 11, sec: 'pr', name: 'Flexão inclinada', where: 'Sessão Base e Sessão A · começa na parede',
+      cues: ['Corpo reto como uma tábua, dos ombros aos tornozelos.', 'Cotovelos levemente abertos; o peito chega perto do apoio.', 'Barriga firme e pescoço neutro.'],
+      easier: 'Pés mais perto do apoio.', harder: 'Pés mais longe; depois um apoio mais baixo.',
+      variants: [['parede', 'Parede'], ['bancada', 'Bancada'], ['degrau', 'Degrau']], vdata: v
+    }, v.parede));
+  }
+
+  // 12 Remada nas argolas
+  {
+    const v = { 'quase em pé': row('quase em pé'), inclinado: row('inclinado') };
+    add2(Object.assign({
+      id: 'remada-argolas', n: 12, sec: 'pr', name: 'Remada nas argolas', where: 'Sessões Base, A e B · começa quase em pé',
+      cues: ['Argolas na altura do peito, pegada por cima.', 'Corpo reto dos ombros aos calcanhares; puxe o peito até as mãos.', 'Ombros longe das orelhas; desça devagar até esticar os braços.'],
+      easier: 'Pés mais para trás, corpo mais em pé.', harder: 'Pés um pouco mais à frente, corpo mais inclinado.',
+      variants: [['quase em pé', 'Quase em pé'], ['inclinado', 'Inclinado']], vdata: v
+    }, v['quase em pé']));
+  }
+
+  // 13 Ponte
+  {
+    const BR = (g, hd) => { const t = 180 + g, nb = [38, 11]; return { hip: sub(nb, mul(dir(t), 52)), t, hd, ln: { a: [130, 7], fa: 0 }, lf: { a: [127, 7], fa: 0 }, an: { w: [99, 5], ha: 0 }, af: { w: [96, 5], ha: 0 } }; };
+    add2({
+      id: 'ponte', n: 13, sec: 'pr', name: 'Ponte', where: 'Sessão Base; final da Sessão A na fase 2; circuito na fase 3',
+      cues: ['Joelhos a cerca de 90 graus, pés no chão, ombros e cabeça apoiados.', 'Suba o quadril até alinhar joelhos, quadril e ombros.', 'Contraia os glúteos e respire curto, sem parar.'],
+      easier: 'Suba menos o quadril.',
+      view: cam(75, -8, 140), props: [{ type: 'floor' }, { type: 'mat', a: 0, b: 155 }],
+      keys: holdKeys(BR(0, 0), BR(25, -25), 1.6, 5, 2),
+      phases: holdPhases(1.6, 5, 2, 'Sobe o quadril', 'Segura, glúteos contraídos', 'Desce devagar'),
+      stills: [[0.2, 'Deitado'], [4, 'Quadril em cima']]
+    });
+  }
+
+  // 14 Canoa com joelhos dobrados
+  {
+    const dn = { hip: [90, 11], t: 180, hd: 0, bulge: 0, ln: { k: [57.3, -66.2], fa: 0 }, lf: { k: [56, -67.5], fa: 0 }, an: { k: [-8, -6], ha: 0 }, af: { k: [-7.5, -6], ha: 0 } };
+    const up = { hip: [90, 11], t: 168, hd: -8, bulge: 2.5, ln: { k: [106, 12], fr: 25 }, lf: { k: [104, 10], fr: 25 }, an: { k: [-3, -2], ha: -2 }, af: { k: [-2, -1], ha: -1 } };
+    add2({
+      id: 'canoa', n: 14, sec: 'pr', name: 'Canoa com joelhos dobrados', where: 'Sessão Base; Sessão B e circuito',
+      cues: ['Pressione a lombar contra o chão.', 'Tire os ombros do chão e levante as pernas, joelhos perto do peito.', 'Segure respirando curto; a lombar não sai do chão.'],
+      easier: 'Troque pelo abdominal curto, o nº 15.', harder: 'Nas fases 2 e 3, afaste um pouco as pernas do corpo, sempre com a lombar no chão.',
+      view: cam(74, -8, 140), props: [{ type: 'floor' }, { type: 'mat', a: 0, b: 155 }],
+      keys: holdKeys(dn, up, 2, 5, 2),
+      phases: holdPhases(2, 5, 2, 'Lombar no chão; tira ombros e pernas do chão', 'Segura respirando curto', 'Volta devagar'),
+      stills: [[0.2, 'Deitado'], [4.5, 'Segure assim']]
+    });
+  }
+
+  // 15 Abdominal curto
+  {
+    const dn = { hip: [90, 11], t: 180, hd: 0, bulge: 0, ln: { a: [130, 7], fa: 0 }, lf: { a: [127, 7], fa: 0 }, an: { w: [90.3, 22.6] }, af: { w: [88.5, 22] } };
+    const up = { hip: [90, 11], t: 160, hd: -8, bulge: 2.5, ln: { a: [130, 7], fa: 0 }, lf: { a: [127, 7], fa: 0 }, an: { w: [98.4, 35.3] }, af: { w: [96.5, 34.5] } };
+    add2({
+      id: 'abdominal-curto', n: 15, sec: 'pr', name: 'Abdominal curto', where: 'Alternativa mais fácil à canoa · 6 a 8 repetições',
+      cues: ['Joelhos dobrados, pés no chão, mãos sobre as coxas.', 'Enrole os ombros e a parte alta das costas; a lombar não sai do chão.', 'Desça devagar.'],
+      view: cam(74, -8, 140), props: [{ type: 'floor' }, { type: 'mat', a: 0, b: 155 }],
+      keys: [K(0, dn), K(0.3, dn), K(1.8, up), K(2.3, up), K(3.8, dn), K(4.1, dn)],
+      phases: repPhases('Enrola os ombros para cima', 'Segura', 'Desce devagar', 'Solte o ar', 'Puxe o ar', 0.3, 1.5, 0.5, 1.5),
+      stills: [[0.1, 'Deitado'], [2, 'Ombros fora do chão']]
+    });
+  }
+
+  // 16 Prancha com apoio elevado
+  {
+    const v = { bancada: plank('bancada'), degrau: plank('degrau'), 'chão': plank('chão') };
+    add2(Object.assign({
+      id: 'prancha', n: 16, sec: 'f2', name: 'Prancha com apoio elevado', where: 'Sessão A, fases 2 e 3 · começa na bancada',
+      cues: ['Antebraços no apoio, cotovelos sob os ombros, pernas esticadas nas pontas dos pés.', 'Corpo reto dos ombros aos tornozelos, como a linha tracejada.', 'Contraia a barriga, encaixe o glúteo e respire curto.'],
+      easier: 'Apoio mais alto.', harder: 'Apoio mais baixo, até chegar ao chão.',
+      variants: [['bancada', 'Bancada'], ['degrau', 'Degrau'], ['chão', 'Chão']], vdata: v
+    }, v.bancada));
+  }
+
+  // 17 Afundo com apoio
+  {
+    const toeF = [17, 0];
+    const F = phi => ({ a: ankleFromToe(toeF, phi), fa: phi });
+    const pose = (hip, an, fa, back) => ({ hip, t: 90, hd: 0, ln: { a: an, fa }, lf: back, an: { w: add(hip, [6, 7]) }, af: { k: [-96, -62], lu: 18, lf: 15, ha: -40 } });
+    const k0 = pose([0, 91], [2, 7], 0, { a: [-2, 7], fa: 0 });
+    const k1 = pose([14, 90], [40, 21], 10, { a: [-2, 7], fa: 0 });
+    const k2 = pose([34, 88], [82, 7], 16, F(-20));
+    const k3 = pose([40, 86], [82, 7], 0, F(-28));
+    const k4 = pose([48, 68], [82, 7], 0, F(-45));
+    const k5 = pose([16, 90], [45, 22], 10, { a: [-2, 7], fa: 0 });
+    add2({
+      id: 'afundo', n: 17, sec: 'f2', name: 'Afundo com apoio', where: 'Sessão B e circuito, a partir da fase 2',
+      cues: ['Uma mão apoiada na parede ao lado.', 'Passo longo à frente, calcanhar primeiro; desça só até onde for confortável.', 'Volte empurrando o chão com o pé da frente. Faça uma perna e depois a outra.'],
+      easier: 'Passo mais curto e descida menor.', harder: 'Depois do programa, joelho de trás perto do chão.',
+      view: cam(36, -10, 210), props: [{ type: 'panel', a: -60, b: 120, h: 178 }, { type: 'floor' }],
+      keys: [K(0, k0), K(0.45, k1), K(0.85, k2), K(1.15, k3), K(3.15, k4), K(5.15, k3), K(5.55, k5), K(5.95, k0), K(6.3, k0)],
+      phases: [{ a: 0, b: 1.15, txt: 'Passo longo à frente, calcanhar primeiro', br: 'Respire' }, { a: 1.15, b: 3.15, txt: 'Desce · 2 s, tronco ereto', br: 'Puxe o ar' }, { a: 3.15, b: 5.15, txt: 'Sobe · 2 s', br: 'Solte o ar' }, { a: 5.15, b: 5.95, txt: 'Volta empurrando com o pé da frente', br: 'Respire' }],
+      stills: [[0, 'De pé'], [1.15, 'Passo à frente'], [3.15, 'Embaixo']]
+    });
+  }
+
+  // 18 Mergulho no banco com joelhos dobrados
+  {
+    const top = { sh: [16, 100], t: 88, hd: 0, ln: { a: [50, 7], fa: 0 }, lf: { a: [47, 7], fa: 0 }, an: { w: [-4, 48], ha: 0 }, af: { w: [-6, 48], ha: 0 } };
+    const bot = Object.assign(clone(top), { sh: [14, 82] });
+    add2({
+      id: 'mergulho-banco', n: 18, sec: 'f2', name: 'Mergulho no banco com joelhos dobrados', where: 'Sessão B e circuito, a partir da fase 2',
+      cues: ['Superfície firme e fixa, da altura de um degrau ou da beira da cama.', 'Desça no máximo até o braço ficar paralelo ao chão, costas perto do apoio.', 'Dor na frente do ombro: pare e troque por uma série de flexão inclinada.'],
+      harder: 'Pés um pouco mais longe, ainda com os joelhos dobrados.',
+      view: cam(2, -10, 172), props: [{ type: 'floor' }, { type: 'box', a: -64, b: 2, h: 45 }],
+      keys: [K(0, top), K(0.4, top), K(2.4, bot), K(4.4, top), K(4.8, top)],
+      phases: repPhases('Desce · 2 s, costas perto do apoio', '', 'Empurra · 2 s até esticar os braços', 'Puxe o ar', 'Solte o ar', 0.4, 2, 0, 2),
+      stills: [[0.2, 'Braços esticados'], [2.4, 'Embaixo']]
+    });
+  }
+
+  // 19 Arco
+  {
+    const dn = { hip: [60, 11], t: 0, hd: -8, ln: { k: [180, 180], fr: 0 }, lf: { k: [181, 181], fr: 0 }, an: { k: [-60, 0], lu: 7, ha: 0 }, af: { k: [-55, 1], lu: 7, ha: 1 } };
+    const up = { hip: [60, 11], t: 13, hd: -16, ln: { k: [169, 169], fr: 0 }, lf: { k: [170, 170], fr: 0 }, an: { k: [-40, 9], lu: 7, ha: 9 }, af: { k: [-36, 10], lu: 7, ha: 10 } };
+    add2({
+      id: 'arco', n: 19, sec: 'f2', name: 'Arco', where: 'Final da Sessão B na fase 2; circuito na fase 3',
+      cues: ['De bruços, braços dobrados a 90 graus ao lado da cabeça.', 'Contraia costas, glúteos e pernas e levante um pouco o peito e as pernas.', 'Olhe para o chão e respire curto.'],
+      easier: 'Levante só o peito, com as pernas no chão.',
+      view: cam(50, -8, 143), props: [{ type: 'floor' }, { type: 'mat', a: -48, b: 150 }],
+      keys: holdKeys(dn, up, 1.5, 3.5, 1.5),
+      phases: holdPhases(1.5, 3.5, 1.5, 'Levanta um pouco peito e pernas', 'Segura, olhando para o chão', 'Desce devagar'),
+      stills: [[0.1, 'Deitado de bruços'], [3, 'Peito e pernas um pouco acima']]
+    });
+  }
+
+  // 20 Elevação de panturrilha
+  {
+    const aN = ankleFromToe([21, 0], -35), aF = ankleFromToe([17, 0], -35);
+    const flat = { hip: [0, 91], t: 90, hd: 0, ln: { a: [2, 7], fa: 0 }, lf: { a: [-2, 7], fa: 0 }, an: { w: [46, 128], ha: 90 }, af: { w: [3, 86] } };
+    const up = { hip: [aN[0] - 2, aN[1] + 84], t: 90, hd: 0, ln: { a: aN, fa: -35 }, lf: { a: aF, fa: -35 }, an: { w: [46, 128], ha: 90 }, af: { w: [aN[0] + 1, aN[1] + 79] } };
+    add2({
+      id: 'panturrilha', n: 20, sec: 'f3', name: 'Elevação de panturrilha', where: 'Final da Sessão A, fase 3',
+      cues: ['Uma mão na parede para o equilíbrio.', 'Suba na ponta dos pés contraindo a panturrilha.', 'Desça o mais devagar que conseguir.'],
+      harder: 'Haltere leve na mão livre, só quando cumprir o critério de progressão.',
+      view: cam(14, -10, 205), props: [{ type: 'floor' }, { type: 'wall', x: 49.2 }],
+      keys: [K(0, flat), K(0.3, flat), K(1.8, up), K(2.3, up), K(4.8, flat), K(5.1, flat)],
+      phases: repPhases('Sobe na ponta dos pés', 'Segura', 'Desce bem devagar', 'Solte o ar', 'Puxe o ar', 0.3, 1.5, 0.5, 2.5),
+      stills: [[0.1, 'Pés no chão'], [2, 'Na ponta dos pés']]
+    });
+  }
+
+  // 21 Prancha lateral com joelhos dobrados (vista de frente)
+  {
+    const Sx = [40, 34], E = [40, 4.5], Kn = [129, 5];
+    const fig = k => {
+      const hip = [lerp(88, 89.6, k), lerp(10.5, 18.2, k)];
+      const sdir = angOf(sub(Sx, hip));
+      const nb = add(Sx, mul(dir(sdir), 3));
+      const hd = sdir;
+      const head = add(nb, mul(dir(hd), 19));
+      const [el, wr] = ik(Sx, add(hip, [-9, 8]), 30, 26, 1);
+      const legN = { hip, kn: add(Kn, [1, 3]), an: add(Kn, [13, 14]), he: add(Kn, [13, 14]), to: add(Kn, [20, 20]) };
+      const legF = { hip, kn: Kn, an: add(Kn, [12, 12]), he: add(Kn, [12, 12]), to: add(Kn, [19, 17]) };
+      return {
+        hip, nb, sh: Sx, head, hd, t: sdir, bulge: 0,
+        ln: legN, lf: legF,
+        an: { sh: Sx, el, wr, tip: add(wr, mul(dir(angOf(sub(wr, el))), 8)) },
+        af: { sh: Sx, el: E, wr: [47, 3], tip: [52, 2.5] }
+      };
+    };
+    const seg = [0.4, 1.9, 6.4, 7.9];
+    add2({
+      id: 'prancha-lateral', n: 21, sec: 'f3', name: 'Prancha lateral com joelhos dobrados', where: 'Circuito da Sessão B, fase 3', view2: 'Vista de frente',
+      cues: ['Deitado de lado, antebraço no chão com o cotovelo sob o ombro, joelhos dobrados.', 'Suba o quadril até alinhar ombros, quadril e joelhos.', 'Tronco de frente, sem girar; respire curto.'],
+      note: 'Depois, troque de lado.', harder: 'Depois do programa, pernas esticadas.',
+      len: 8.3, view: cam(80, -8, 124), props: [{ type: 'floor' }, { type: 'mat', a: 5, b: 160 }],
+      frame: t => fig(cycle(t, seg)),
+      phases: holdPhases(1.5, 4.5, 1.5, 'Sobe o quadril até alinhar', 'Segura 15 a 20 s, tronco de frente', 'Desce devagar'),
+      stills: [[0.2, 'Quadril no chão'], [4, 'Quadril alinhado']]
+    });
+  }
+
+  // 22 Peito no batente
+  {
+    const n0 = { hip: [0, 91], t: 90, hd: 0, ln: { a: [2, 7], fa: 0 }, lf: { a: [-3, 7], fa: 0 }, an: { w: [-45, 139], ha: 90 }, af: { w: [3, 86] } };
+    const n1 = Object.assign(clone(n0), { hip: [6, 90.6], t: 86, af: { w: [9, 86] } });
+    add2({
+      id: 'peito-batente', n: 22, sec: 'vc', name: 'Alongamento do peito no batente', where: 'Volta à calma · 15 s de cada lado',
+      cues: ['Mão no batente da porta, braço esticado na altura do ombro.', 'Incline o corpo à frente até sentir o peito.', 'Sem dor no ombro.'],
+      note: 'Depois, troque de lado.',
+      view: cam(-12, -10, 212), props: [{ type: 'floor' }, { type: 'post', x: -55.5, h: 205 }],
+      keys: holdKeys(n0, n1, 2, 5, 2),
+      phases: holdPhases(2, 5, 2, 'Inclina o corpo à frente', 'Sente o peito · 15 s', 'Volta', 'Solte o ar', 'Respire devagar', 'Puxe o ar'),
+      stills: [[0.2, 'Mão no batente'], [4, 'Corpo à frente']]
+    });
+  }
+
+  // 23 Quadríceps deitado de lado (vista de cima)
+  {
+    const st = { hip: [100, 50], t: 180, hd: 0, ln: { k: [0, 0], fr: 30 }, lf: { k: [2, 2], fr: 30 }, an: { w: [93, 51] }, af: { w: [-2, 53] } };
+    const gr = Object.assign(clone(st), { ln: { k: [0, -160], fr: 20 }, an: { w: [100, 33] } });
+    const pl = Object.assign(clone(st), { ln: { k: [-12, -168], fr: 20 }, an: { w: [101, 31] } });
+    add2({
+      id: 'quadriceps', n: 23, sec: 'vc', name: 'Alongamento do quadríceps, deitado de lado', where: 'Volta à calma · 15 s de cada lado', view2: 'Vista de cima',
+      cues: ['Deitado de lado, cabeça apoiada no braço de baixo.', 'Segure o pé de cima e leve o calcanhar ao glúteo.', 'Joelhos juntos e quadril à frente.'],
+      note: 'Depois, troque de lado.',
+      view: cam(103, -32, 160), props: [{ type: 'matTop', a: -2, b: 212, y0: 18, y1: 80 }],
+      keys: [K(0, st), K(0.4, st), K(2.0, gr), K(2.6, pl), K(7.6, pl), K(9.6, st), K(10, st)],
+      phases: [{ a: 0.4, b: 2.0, txt: 'Dobra o joelho de cima e segura o pé', br: 'Respire' }, { a: 2.0, b: 7.6, txt: 'Calcanhar ao glúteo, joelhos juntos · 15 s', br: 'Respire devagar' }, { a: 7.6, b: 9.6, txt: 'Solta devagar', br: 'Respire' }],
+      stills: [[0.2, 'Deitado de lado'], [5, 'Calcanhar ao glúteo']]
+    });
+  }
+
+  // 24 Parte de trás da coxa, sentado
+  {
+    const up = { hip: [40, 10], t: 90, hd: 0, ln: { k: [0, 0], fr: 90 }, lf: { pts: [[74, 13], [55, 7]], fa: -8 }, an: { w: [80, 20] }, af: { w: [78, 21] } };
+    const lean = Object.assign(clone(up), { t: 55, an: { w: [106, 16] }, af: { w: [104, 17] } });
+    add2({
+      id: 'posterior-coxa', n: 24, sec: 'vc', name: 'Alongamento da parte de trás da coxa', where: 'Volta à calma · 15 s de cada lado',
+      cues: ['Sentado, uma perna esticada e a outra dobrada.', 'Incline-se à frente pelo quadril, com as costas retas.', 'Mãos onde alcançarem, sem forçar.'],
+      note: 'Depois, troque de lado.',
+      view: cam(72, -8, 124), props: [{ type: 'floor' }, { type: 'mat', a: 10, b: 150 }],
+      keys: holdKeys(up, lean, 2, 5, 2),
+      phases: holdPhases(2, 5, 2, 'Inclina à frente pelo quadril, costas retas', 'Sente a parte de trás da coxa · 15 s', 'Volta', 'Solte o ar', 'Respire devagar', 'Puxe o ar'),
+      stills: [[0.2, 'Sentado'], [4, 'Inclinado à frente']]
+    });
+  }
+
+  // 25 Panturrilha na parede
+  {
+    const n0 = { hip: [8, 86], t: 80, hd: 0, ln: { a: [-20, 7], fa: 0 }, lf: { a: [30, 7], fa: 0 }, an: { w: [73, 132], ha: 90 }, af: { w: [72, 131], ha: 90 } };
+    const n1 = Object.assign(clone(n0), { hip: [16, 83], t: 75 });
+    add2({
+      id: 'panturrilha-parede', n: 25, sec: 'vc', name: 'Alongamento da panturrilha na parede', where: 'Volta à calma · 15 s de cada lado',
+      cues: ['Mãos na parede, um pé atrás.', 'Calcanhar de trás no chão e joelho esticado.', 'Incline-se para a parede até sentir a panturrilha.'],
+      note: 'Depois, troque de lado.',
+      view: cam(25, -10, 205), props: [{ type: 'floor' }, { type: 'wall', x: 76 }],
+      keys: holdKeys(n0, n1, 2, 5, 2),
+      phases: holdPhases(2, 5, 2, 'Inclina-se para a parede', 'Calcanhar no chão · 15 s', 'Volta', 'Solte o ar', 'Respire devagar', 'Puxe o ar'),
+      stills: [[0.2, 'Posição'], [4, 'Inclinado']]
+    });
+  }
+
+  // 26 Gato
+  add2({
+    id: 'gato', n: 26, sec: 'vc', name: 'Gato', where: 'Volta à calma · 15 s',
+    cues: ['Em quatro apoios.', 'Empurre a coluna para cima, arredondando as costas.', 'Afaste as escápulas e deixe a cabeça cair.'],
+    view: cam(50, -8, 132), props: [{ type: 'floor' }, { type: 'mat', a: -30, b: 128 }],
+    keys: holdKeys(QUAD(), QUAD({ bulge: 9, hd: -48, off: [5, -4] }), 2, 5, 2),
+    phases: holdPhases(2, 5, 2, 'Empurra a coluna para cima', 'Segura 15 s, respirando', 'Volta', 'Solte o ar', 'Respire devagar', 'Puxe o ar'),
+    stills: [[0.2, 'Quatro apoios'], [4, 'Costas arredondadas']]
+  });
+
+  // 27 Antebraço e punho
+  add2({
+    id: 'antebraco-punho', n: 27, sec: 'vc', name: 'Alongamento de antebraço e punho', where: 'Volta à calma · 15 s',
+    cues: ['Em quatro apoios, dedos para a frente, braços esticados.', 'Leve o corpo à frente sem tirar as palmas do chão.', 'Pare se doer o punho.'],
+    view: cam(54, -8, 132), props: [{ type: 'floor' }, { type: 'mat', a: -30, b: 135 }],
+    keys: holdKeys(QUAD(), QUAD({ hip: [50, 46], t: 12 }), 2, 5, 2),
+    phases: holdPhases(2, 5, 2, 'Leva o corpo à frente, palmas no chão', 'Segura 15 s', 'Volta', 'Solte o ar', 'Respire devagar', 'Puxe o ar'),
+    stills: [[0.2, 'Quatro apoios'], [4, 'Corpo à frente']]
+  });
+
+  // 28 Cobra apoiada nos antebraços
+  {
+    const dn = { sh: [108, 10], t: 0, hd: -10, ln: { k: [180, 180], fr: 0 }, lf: { k: [181, 181], fr: 0 }, an: { w: [104, 4], ha: 0 }, af: { w: [102, 4], ha: 0 } };
+    const up = Object.assign(clone(dn), { sh: [100, 34], t: 30, hd: -15, an: { w: [126, 4], ha: 0 }, af: { w: [124, 4], ha: 0 } });
+    add2({
+      id: 'cobra', n: 28, sec: 'vc', name: 'Cobra apoiada nos antebraços', where: 'Volta à calma da Sessão B, fases 2 e 3, no lugar do gato · 15 s',
+      cues: ['De bruços, antebraços no chão.', 'Levante o peito com o quadril no chão.', 'Ombros longe das orelhas, olhar para o chão à frente.'],
+      view: cam(46, -8, 148), props: [{ type: 'floor' }, { type: 'mat', a: -50, b: 140 }],
+      keys: holdKeys(dn, up, 2, 5, 2),
+      phases: holdPhases(2, 5, 2, 'Apoia os antebraços e levanta o peito', 'Quadril no chão · 15 s', 'Desce devagar', 'Solte o ar', 'Respire devagar', 'Puxe o ar'),
+      stills: [[0.2, 'De bruços'], [4, 'Peito levantado']]
+    });
+  }
+
+  const SECTIONS = [
+    ['aq', 'Aquecimento', 'Todas as sessões começam com 5 minutos de marcha e os movimentos 2 a 6. Os de número 7 a 9 entram nas fases 2 e 3.'],
+    ['pr', 'Bloco principal', 'Os exercícios da Sessão Base. Eles continuam nas fases 2 e 3, cada vez numa variação um pouco mais difícil.'],
+    ['f2', 'Novos na fase 2', 'Entram na semana 5.'],
+    ['f3', 'Novos na fase 3', 'Entram na semana 9.'],
+    ['vc', 'Volta à calma', 'Dois minutos de caminhada lenta e estes alongamentos, 15 segundos cada.']
+  ];
+
+  /* ---------- desenho ---------- */
+  const f1 = n => (Math.round(n * 10) / 10).toString();
+  function getPath(s, p) { return p.split('.').reduce((o, k) => (o ? o[k] : null), s); }
+  function trailPts(ex, of) {
+    const key = '_tr_' + of;
+    if (!ex[key]) { const T = loopLen(ex), pts = []; for (let i = 0; i <= 90; i++) pts.push(getPath(frameAt(ex, T * i / 90), of)); ex[key] = pts; }
+    return ex[key];
+  }
+  function scene(ex, s, t) {
+    const v = ex.view, x0 = v[0], y1 = v[3], W = v[2] - v[0];
+    const X = p => f1(p[0] - x0), Y = p => f1(y1 - p[1]);
+    const ln = (p, q, w, c) => `<line x1="${X(p)}" y1="${Y(p)}" x2="${X(q)}" y2="${Y(q)}" stroke-width="${w}" class="${c}"/>`;
+    const rect = (xa, ya, xb, yb, c, rx) => `<rect x="${f1(Math.min(xa, xb) - x0)}" y="${f1(y1 - Math.max(ya, yb))}" width="${f1(Math.abs(xb - xa))}" height="${f1(Math.abs(yb - ya))}"${rx ? ` rx="${rx}"` : ''} class="${c}"/>`;
+    let back = '', front = '';
+    for (const it of ex.props || []) {
+      let o = '';
+      switch (it.type) {
+        case 'floor': o = rect(v[0], v[1], v[2], 0, 'flr') + `<line x1="0" y1="${Y([0, 0])}" x2="${f1(W)}" y2="${Y([0, 0])}" class="fll"/>`; break;
+        case 'mat': o = rect(it.a, 0, it.b, 2, 'mat', 1); break;
+        case 'matTop': o = rect(it.a, it.y0, it.b, it.y1, 'mat2', 6); break;
+        case 'panel': o = rect(it.a, 0, it.b, it.h, 'pnl', 3); break;
+        case 'wall': o = rect(it.x, 0, it.x + 10, v[3] + 5, 'wal') + `<line x1="${X([it.x, 0])}" y1="0" x2="${X([it.x, 0])}" y2="${Y([0, 0])}" class="wll"/>`; break;
+        case 'box': o = rect(it.a, 0, it.b, it.h, 'box', 1.5) + ln([it.a + 1, it.h], [it.b - 1, it.h], 1.4, 'bxl'); break;
+        case 'counter': o = rect(it.a + 4, 0, it.b, it.h - 4, 'box') + rect(it.a, it.h - 4, it.b, it.h, 'slab', 1) + rect(it.a + 4, 0, it.b, 6, 'plinth'); break;
+        case 'chair': {
+          const x = it.x, d = it.d, h = it.h;
+          o = rect(x - 5, 0, x, h - 3, 'wood') + rect(x - d, 0, x - d + 5, h + 46, 'wood') + rect(x - d, h - 5, x + 1, h, 'wood', 1.5) + rect(x - d, h + 20, x - d + 6, h + 42, 'wood', 1.5);
+          break;
+        }
+        case 'post': o = rect(it.x, 0, it.x + 7, it.h, 'wood'); break;
+        case 'cushion': o = rect(it.x - it.w / 2, 0, it.x + it.w / 2, 5.5, 'cush', 2.5); break;
+        case 'bar': o = (it.header ? rect(it.at[0] - 34, it.at[1] + 8, it.at[0] + 34, it.at[1] + 12, 'wood') + ln([it.at[0], it.at[1]], [it.at[0], it.at[1] + 9], 2.2, 'bxl') : '') + `<circle cx="${X(it.at)}" cy="${Y(it.at)}" r="3.6" class="barc"/>`; break;
+        case 'rings': {
+          for (const a of [s.af, s.an]) {
+            if (!a) continue;
+            const c = add(a.wr, mul(sub(a.tip, a.wr), 0.55)), top = add(c, [0, 5]);
+            const cls = a === s.af ? 'rg2' : 'rg';
+            o += ln(it.anchor, top, 1.6, 'strap') + `<circle cx="${X(c)}" cy="${Y(c)}" r="5" class="${cls}"/>`;
+          }
+          break;
+        }
+        case 'stick': if (s.an) { const c = add(s.an.wr, mul(sub(s.an.tip, s.an.wr), 0.5)); o = `<circle cx="${X(c)}" cy="${Y(c)}" r="3.2" class="stk"/>`; } break;
+        case 'trail': { const P = trailPts(ex, it.of); o = `<path d="M${P.map(p => X(p) + ' ' + Y(p)).join(' L')}" class="trail"/>`; break; }
+        case 'ref': if (t == null || !it.show || (t >= it.show[0] && t <= it.show[1])) { const a = getPath(s, it.a), b = getPath(s, it.b); if (a && b) o = ln(a, b, 1.6, 'ref'); } break;
+      }
+      if (it.type === 'stick' || it.front) front += o; else if (it.type === 'ref') front += o; else back += o;
+    }
+    return `<g>${back}</g><g stroke-linecap="round" stroke-linejoin="round" fill="none">${s.front ? frontFig(s, X, Y, ln) : sideFig(s, X, Y, ln)}</g><g>${front}</g>`;
+  }
+  function sideFig(s, X, Y, ln) {
+    const leg = (l, c) => l ? ln(l.hip, l.kn, 10.5, c) + ln(l.kn, l.an, 9, c) + ln(l.he, l.to, 5.5, c) : '';
+    const arm = (a, c) => a ? ln(a.sh, a.el, 8, c) + ln(a.el, a.wr, 7, c) + ln(a.wr, a.tip, 5.5, c) : '';
+    const fr = dir(s.t - 90), mid = mul(add(s.hip, s.nb), 0.5), ctrl = add(mid, mul(fr, -s.bulge * 2));
+    const trunk = `<path d="M${X(s.hip)} ${Y(s.hip)} Q${X(ctrl)} ${Y(ctrl)} ${X(s.nb)} ${Y(s.nb)}" stroke-width="18" class="cT"/>`;
+    const neckEnd = add(s.nb, mul(dir(s.hd), 8));
+    const eye = add(add(s.head, mul(dir(s.hd - 90), 4.8)), mul(dir(s.hd), 2.4));
+    return leg(s.lf, 'cF') + arm(s.af, 'cF') + trunk + ln(s.nb, neckEnd, 7, 'cT') +
+      `<circle cx="${X(s.head)}" cy="${Y(s.head)}" r="11" class="hd"/><circle cx="${X(eye)}" cy="${Y(eye)}" r="1.7" class="eye"/>` +
+      leg(s.ln, 'cN') + arm(s.an, 'cN');
+  }
+  function frontFig(s, X, Y, ln) {
+    const pts = [s.shL, s.shR, s.wR, s.hipR, s.hipL, s.wL];
+    const poly = `<path d="M${pts.map(p => X(p) + ' ' + Y(p)).join(' L')} Z" class="tF"/>`;
+    const legs = ln(s.hipL, s.knL, 10.5, 'cN') + ln(s.knL, s.anL, 9, 'cN') + ln(s.anL, s.tL, 5.5, 'cN') + ln(s.hipR, s.knR, 10.5, 'cN') + ln(s.knR, s.anR, 9, 'cN') + ln(s.anR, s.tR, 5.5, 'cN');
+    const arms = ln(s.shL, s.elL, 8, 'cN') + ln(s.elL, s.wrL, 7, 'cN') + ln(s.shR, s.elR, 8, 'cN') + ln(s.elR, s.wrR, 7, 'cN');
+    const neck = ln(s.nb, add(s.nb, mul(s.up, 9)), 7, 'cT');
+    const e1 = add(add(s.head, mul(s.rg, -3.6)), mul(s.up, 1.5)), e2 = add(add(s.head, mul(s.rg, 3.6)), mul(s.up, 1.5));
+    const stick = ln(s.stA, s.stB, 4.2, 'stkL');
+    return legs + poly + neck + arms + `<circle cx="${X(s.head)}" cy="${Y(s.head)}" r="11" class="hd"/><circle cx="${X(e1)}" cy="${Y(e1)}" r="1.6" class="eye"/><circle cx="${X(e2)}" cy="${Y(e2)}" r="1.6" class="eye"/>` + stick;
+  }
+  function svg(ex, t, cls) {
+    const v = ex.view, s = frameAt(ex, t);
+    return `<svg viewBox="0 0 ${f1(v[2] - v[0])} ${f1(v[3] - v[1])}" class="${cls || 'scn'}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${scene(ex, s, t)}</svg>`;
+  }
+  function useVariant(ex, key) {
+    if (!ex.vdata || !ex.vdata[key]) return ex;
+    return Object.assign({}, ex, { keys: undefined, frame: undefined, len: undefined }, ex.vdata[key], { cur: key });
+  }
+
+  const API = { EX, SECTIONS, frameAt, scene, svg, loopLen, useVariant, L };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API; else G.RIG = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+{
+  const EX = RIG.EX, main = document.getElementById('main'), nav = document.getElementById('secs');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let speed = 1, globalPause = false, last = 0;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const icoPause = '<svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg>';
+  const icoPlay = '<svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z" fill="currentColor"/></svg>';
+  nav.innerHTML = RIG.SECTIONS.map(s => `<a href="#sec-${s[0]}">${esc(s[1])}</a>`).join('');
+  main.innerHTML = RIG.SECTIONS.map(([k, title, intro]) => `<section id="sec-${k}"><h2>${esc(title)}</h2><p>${esc(intro)}</p><div class="grid">${EX.filter(e => e.sec === k).map(card).join('')}</div></section>`).join('');
+  function card(e) {
+    const chips = e.variants ? `<div class="chips" role="group" aria-label="Variação">${e.variants.map((v, i) => `<button data-v="${esc(v[0])}" aria-pressed="${i === 0}">${esc(v[1])}</button>`).join('')}</div>` : '';
+    const adj = (e.easier ? `<dt>Mais fácil</dt><dd>${esc(e.easier)}</dd>` : '') + (e.harder ? `<dt>Mais difícil</dt><dd>${esc(e.harder)}</dd>` : '');
+    return `<article class="card" id="${e.id}" data-id="${e.id}"><header><span class="num">${e.n}</span><div><h3>${esc(e.name)}</h3><p class="where">${esc(e.where)}</p></div></header><div class="chipw">${chips}</div><div class="stage" role="img" aria-label="Animação: ${esc(e.name)}"><div class="fig"></div>${e.view2 ? `<span class="vw">${esc(e.view2)}</span>` : ''}<button class="pp" aria-label="Pausar">${icoPause}</button></div><div><div class="bar"></div><p class="now"><strong></strong><span></span></p></div><ul class="cues">${e.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ul><div class="ex">${e.note ? `<p class="note">${esc(e.note)}</p>` : ''}${adj ? `<dl class="adj">${adj}</dl>` : ''}</div></article>`;
+  }
+  const cards = [...document.querySelectorAll('.card')].map(el => {
+    const base = EX.find(x => x.id === el.dataset.id);
+    const c = { el, base, fig: el.querySelector('.fig'), bar: el.querySelector('.bar'), txt: el.querySelector('.now strong'), br: el.querySelector('.now span'), pp: el.querySelector('.pp'), vis: false, paused: reduce, ph: -2 };
+    setEx(c, base.variants ? RIG.useVariant(base, base.variants[0][0]) : base);
+    el.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => {
+      el.querySelectorAll('.chips button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      setEx(c, RIG.useVariant(base, b.dataset.v));
+    }));
+    c.pp.addEventListener('click', () => { c.paused = !c.paused; ppState(c); });
+    ppState(c);
+    return c;
+  });
+  function setEx(c, ex) {
+    c.ex = ex; c.T = RIG.loopLen(ex); c.ph = -2;
+    const st = ex.stills || [[0, '']];
+    c.t = reduce ? st[st.length - 1][0] : (ex.phases[0] ? ex.phases[0].a * 0.5 : 0);
+    let segs = '', at = 0;
+    for (const p of ex.phases) { if (p.a > at + 0.01) segs += `<i class="rest" style="flex:${(p.a - at).toFixed(2)}"></i>`; segs += `<i style="flex:${(p.b - p.a).toFixed(2)}"></i>`; at = p.b; }
+    if (c.T > at + 0.01) segs += `<i class="rest" style="flex:${(c.T - at).toFixed(2)}"></i>`;
+    c.bar.innerHTML = segs + '<b></b>';
+    c.segEls = [...c.bar.querySelectorAll('i:not(.rest)')];
+    c.head = c.bar.querySelector('b');
+    draw(c);
+  }
+  function ppState(c) { const p = c.paused || globalPause; c.pp.innerHTML = p ? icoPlay : icoPause; c.pp.setAttribute('aria-label', p ? 'Continuar' : 'Pausar'); }
+  function draw(c) {
+    c.fig.innerHTML = RIG.svg(c.ex, c.t);
+    const i = c.ex.phases.findIndex(p => c.t >= p.a && c.t < p.b);
+    if (i !== c.ph) {
+      c.ph = i;
+      c.segEls.forEach((s, k) => s.classList.toggle('on', k === i));
+      const p = c.ex.phases[i];
+      c.txt.textContent = p ? p.txt : 'Posição inicial';
+      c.br.textContent = p ? p.br : 'Respire normalmente';
+    }
+    c.head.style.left = (100 * c.t / c.T).toFixed(2) + '%';
+  }
+  const io = new IntersectionObserver(es => es.forEach(en => { const c = cards.find(x => x.el === en.target); if (c) c.vis = en.isIntersecting; }), { rootMargin: '80px' });
+  cards.forEach(c => io.observe(c.el));
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (now - last < 33) return;
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (globalPause) return;
+    for (const c of cards) if (c.vis && !c.paused) { c.t = (c.t + dt * speed) % c.T; draw(c); }
+  }
+  requestAnimationFrame(tick);
+  const sp1 = document.getElementById('sp1'), sp2 = document.getElementById('sp2'), all = document.getElementById('all');
+  const setSpeed = v => { speed = v; sp1.setAttribute('aria-pressed', String(v === 1)); sp2.setAttribute('aria-pressed', String(v !== 1)); };
+  sp1.addEventListener('click', () => setSpeed(1)); sp2.addEventListener('click', () => setSpeed(0.5));
+  all.addEventListener('click', () => {
+    globalPause = !globalPause;
+    all.setAttribute('aria-pressed', String(globalPause));
+    all.querySelector('span').textContent = globalPause ? 'Continuar tudo' : 'Pausar tudo';
+    all.querySelector('svg').outerHTML = globalPause ? icoPlay.replace('16', '14').replace('16', '14') : icoPause.replace('16', '14').replace('16', '14');
+    if (!globalPause) cards.forEach(c => { c.paused = false; });
+    cards.forEach(ppState);
+  });
+  function goHash() {
+    let id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    if (/^\d+$/.test(id)) { const e = EX.find(x => String(x.n) === id); if (e) id = e.id; }
+    const el = document.getElementById(id); if (!el) return;
+    el.scrollIntoView({ block: 'start' });
+    if (el.classList.contains('card')) { document.querySelectorAll('.card.hl').forEach(x => x.classList.remove('hl')); el.classList.add('hl'); }
+  }
+  addEventListener('hashchange', goHash);
+  goHash();
+  // depois que as fontes carregam a página muda de altura: reposiciona no movimento pedido
+  if (document.fonts) document.fonts.ready.then(goHash);
+  setTimeout(goHash, 600);
+}
+</script>
+</body>
+</html>
